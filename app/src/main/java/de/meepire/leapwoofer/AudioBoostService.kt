@@ -128,6 +128,9 @@ class AudioBoostService : Service() {
         audioController.setFeatures(Feature.load(savedPrefs))
         audioController.setCallBoostEnabled(savedPrefs.getBoolean(KEY_CALL_BOOST, false))
         audioController.setGamingModeEnabled(savedPrefs.getBoolean(KEY_GAMING_MODE, false))
+        audioController.setExperimentalRaiseThreshold(savedPrefs.getBoolean("exp_raise_threshold", false))
+        audioController.setExperimentalRaiseCeiling(savedPrefs.getBoolean("exp_raise_ceiling", false))
+        audioController.setExperimentalMildLimiter(savedPrefs.getBoolean("exp_mild_limiter", false))
         audioController.applyBoost(requestedBoost)
         // applyBoost() settles any stored value on today's level — read the real one back.
         boostLevel = audioController.boostLevel
