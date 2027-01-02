@@ -14,8 +14,8 @@ android {
         minSdk = 24
         targetSdk = 30
         // xx·100000000 + yymmdd·100 + zz
-        versionCode = 27010200
-        versionName = "00.270102.00"
+        versionCode = 27010201
+        versionName = "00.270102.01"
 
     }
 

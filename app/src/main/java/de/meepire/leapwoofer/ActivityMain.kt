@@ -35,10 +35,10 @@ import com.google.android.material.slider.Slider
 class MainActivity : AppCompatActivity() {
 
     private lateinit var bootStartSwitch: MaterialSwitch
-    private lateinit var callBoostSwitch: MaterialSwitch
+    private var callBoostSwitch: MaterialSwitch? = null
     private lateinit var gamingModeSwitch: MaterialSwitch
     private lateinit var gamingModeText: TextView
-    private lateinit var callBoostText: TextView
+    private var callBoostText: TextView? = null
     private lateinit var bootStartText: TextView
     private lateinit var secretBox: LinearLayout
     private lateinit var micBoostSwitch: MaterialSwitch
@@ -170,10 +170,8 @@ class MainActivity : AppCompatActivity() {
     @SuppressLint("ClickableViewAccessibility")
     private fun bindViews() {
         bootStartSwitch = findViewById(R.id.bootStartSwitch)
-        callBoostSwitch = findViewById(R.id.callBoostSwitch)
         gamingModeSwitch = findViewById(R.id.gamingModeSwitch)
         gamingModeText = findViewById(R.id.gamingModeText)
-        callBoostText = findViewById(R.id.callBoostText)
         bootStartText = findViewById(R.id.bootStartText)
         modeStatus = findViewById(R.id.modeStatus)
         boostButton = findViewById(R.id.boostButton)
@@ -248,8 +246,8 @@ class MainActivity : AppCompatActivity() {
             saveBoolean(AudioBoostService.KEY_BOOT_START, isChecked)
         }
 
-        callBoostSwitch.setOnCheckedChangeListener { _, isChecked ->
-            handleAccentSwitch(callBoostSwitch, callBoostText, isChecked)
+        callBoostSwitch?.setOnCheckedChangeListener { _, isChecked ->
+            callBoostSwitch?.let { callBoostText?.let { t -> handleAccentSwitch(it, t, isChecked) } }
             if (!syncing) audioService?.setCallBoostEnabled(isChecked)
         }
 
@@ -295,8 +293,8 @@ class MainActivity : AppCompatActivity() {
             bootStartSwitch.isChecked = savedBootStart
             handleAccentSwitch(bootStartSwitch, bootStartText, savedBootStart)
 
-            callBoostSwitch.isChecked = savedCallBoost
-            handleAccentSwitch(callBoostSwitch, callBoostText, savedCallBoost)
+            callBoostSwitch?.isChecked = savedCallBoost
+            callBoostSwitch?.let { callBoostText?.let { t -> handleAccentSwitch(it, t, savedCallBoost) } }
 
             gamingModeSwitch.isChecked = savedGaming
             handleAccentSwitch(gamingModeSwitch, gamingModeText, savedGaming)
@@ -312,8 +310,8 @@ class MainActivity : AppCompatActivity() {
         val ctrl = audioService?.audioController ?: return
         syncing = true
         try {
-            callBoostSwitch.isChecked = ctrl.callBoostEnabled
-            handleAccentSwitch(callBoostSwitch, callBoostText, ctrl.callBoostEnabled)
+            callBoostSwitch?.isChecked = ctrl.callBoostEnabled
+            callBoostSwitch?.let { callBoostText?.let { t -> handleAccentSwitch(it, t, ctrl.callBoostEnabled) } }
 
             gamingModeSwitch.isChecked = ctrl.gamingModeEnabled
             handleAccentSwitch(gamingModeSwitch, gamingModeText, ctrl.gamingModeEnabled)

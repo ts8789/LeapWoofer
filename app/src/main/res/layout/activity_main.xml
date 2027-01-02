@@ -420,41 +420,7 @@
                     android:textColor="@color/text_tertiary"
                     android:textSize="24sp" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:baselineAligned="false"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="36dp">
 
-                    <TextView
-                        android:id="@+id/callBoostText"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/call_boost_label"
-                        android:textColor="@color/white"
-                        android:textSize="34sp" />
-
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/callBoostSwitch"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:hapticFeedbackEnabled="true"
-                        android:minHeight="96dp"
-                        android:thumbTint="@color/text_tertiary"
-                        android:trackTint="@color/surface_outline" />
-                </LinearLayout>
-                <TextView
-                    android:id="@+id/callBoostHint"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:lineSpacingExtra="4dp"
-                    android:text="@string/call_boost_hint"
-                    android:textColor="@color/text_tertiary"
-                    android:textSize="24sp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
