@@ -1,12 +1,10 @@
 package de.meepire.leapwoofer
 
-import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
-import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.graphics.Typeface
 import android.os.Bundle
@@ -22,7 +20,6 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.view.ViewCompat
@@ -41,8 +38,6 @@ class MainActivity : AppCompatActivity() {
     private var callBoostText: TextView? = null
     private lateinit var bootStartText: TextView
     private lateinit var secretBox: LinearLayout
-    private lateinit var micBoostSwitch: MaterialSwitch
-    private lateinit var micBoostText: TextView
     private lateinit var logoIcon: android.widget.ImageView
     private lateinit var expThresholdSwitch: MaterialSwitch
     private lateinit var expCeilingSwitch: MaterialSwitch
@@ -182,8 +177,6 @@ class MainActivity : AppCompatActivity() {
         effectsFailedBanner = findViewById(R.id.effectsFailedBanner)
         retryEffectsButton = findViewById(R.id.retryEffectsButton)
         secretBox = findViewById(R.id.secretBox)
-        micBoostSwitch = findViewById(R.id.micBoostSwitch)
-        micBoostText = findViewById(R.id.micBoostText)
         logoIcon = findViewById(R.id.logoIcon)
         expThresholdSwitch = findViewById(R.id.expThresholdSwitch)
         expCeilingSwitch = findViewById(R.id.expCeilingSwitch)
@@ -269,17 +262,6 @@ class MainActivity : AppCompatActivity() {
             if (!syncing) audioService?.expMildLimiter = isChecked
         }
 
-        micBoostSwitch.setOnCheckedChangeListener { _, isChecked ->
-            handleAccentSwitch(micBoostSwitch, micBoostText, isChecked)
-            if (syncing) return@setOnCheckedChangeListener
-            if (isChecked && ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
-                != PackageManager.PERMISSION_GRANTED) {
-                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), 2001)
-                micBoostSwitch.isChecked = false
-                return@setOnCheckedChangeListener
-            }
-            audioService?.micBoostEnabled = isChecked
-        }
     }
 
     private fun loadSavedState() {
@@ -315,9 +297,6 @@ class MainActivity : AppCompatActivity() {
 
             gamingModeSwitch.isChecked = ctrl.gamingModeEnabled
             handleAccentSwitch(gamingModeSwitch, gamingModeText, ctrl.gamingModeEnabled)
-
-            micBoostSwitch.isChecked = ctrl.micBoostEnabled
-            handleAccentSwitch(micBoostSwitch, micBoostText, ctrl.micBoostEnabled)
 
             expThresholdSwitch.isChecked = ctrl.experimentalRaiseThreshold
             handleAccentSwitch(expThresholdSwitch, expThresholdText, ctrl.experimentalRaiseThreshold)

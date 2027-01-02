@@ -77,8 +77,6 @@
     <string name="feature_fullness_hint">Bass, den du auch leise noch hörst</string>
     <string name="device_name_label">Gerätename:</string>
     <string name="device_type_label">Gerätetyp:</string>
-    <string name="mic_boost_label">Mikrofon-Boost (Test)</string>
-    <string name="mic_boost_hint">Test: öffnet das Mikrofon und verstärkt es um ca. 6 dB. Braucht Mikrofon-Berechtigung; wirkt auf den eigenen Aufnahmetest der App, nicht auf Mikrofone anderer Apps.</string>
     <string name="exp_threshold_label">Limiter-Schwelle anheben (experimentell)</string>
     <string name="exp_ceiling_label">Ceiling erhöhen (experimentell)</string>
     <string name="exp_mild_label">Limiter milder (experimentell)</string>

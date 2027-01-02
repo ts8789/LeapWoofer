@@ -112,8 +112,6 @@
     <string name="device_name_label">Device name:</string>
     <string name="device_type_label">Device type:</string>
     <!-- Test microphone boost (hidden box) -->
-    <string name="mic_boost_label">Microphone boost (test)</string>
-    <string name="mic_boost_hint">Test: opens the microphone and boosts it by about 6 dB. Needs microphone permission; affects the app recording test, not other apps microphones.</string>
     <string name="exp_threshold_label">Raise limiter threshold (experimental)</string>
     <string name="exp_ceiling_label">Raise ceiling (experimental)</string>
     <string name="exp_mild_label">Milder limiter (experimental)</string>

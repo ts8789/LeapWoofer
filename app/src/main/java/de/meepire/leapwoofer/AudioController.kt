@@ -5,8 +5,6 @@ import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
 import android.media.AudioFormat
 import android.media.AudioManager
-import android.media.AudioRecord
-import android.media.MediaRecorder
 import android.media.audiofx.DynamicsProcessing
 import android.media.audiofx.Equalizer
 import android.media.audiofx.LoudnessEnhancer
@@ -119,11 +117,6 @@ class AudioController(private val context: Context) {
     private var loudnessEnhancer: LoudnessEnhancer? = null
     private var dynamicsProcessing: DynamicsProcessing? = null
 
-    /** Test microphone boost: an AudioRecord session with its own LoudnessEnhancer. */
-    private var micRecord: AudioRecord? = null
-    private var micEnhancer: LoudnessEnhancer? = null
-    var micBoostEnabled: Boolean = false
-        private set
 
     // Legacy chain — used on API < 28 where DynamicsProcessing does not exist.
     private var equalizer: Equalizer? = null
@@ -401,67 +394,6 @@ class AudioController(private val context: Context) {
             } catch (_: Exception) {}
         }
         wasInCallMode = inCall
-    }
-
-    /**
-     * Test microphone boost: opens an AudioRecord session on the microphone and applies a
-     * LoudnessEnhancer to that session. Android has no global microphone session, so this
-     * does not affect other apps' microphones — it proves the effect chain works on the
-     * microphone path and while the recorder holds the microphone. Needs RECORD_AUDIO.
-     */
-    fun setMicBoostEnabled(enabled: Boolean) {
-        if (micBoostEnabled == enabled) return
-        micBoostEnabled = enabled
-        releaseMicBoost()
-        if (!enabled) return
-        try {
-            val minBuf = AudioRecord.getMinBufferSize(
-                44100,
-                AudioFormat.CHANNEL_IN_MONO,
-                AudioFormat.ENCODING_PCM_16BIT
-            ).coerceAtLeast(4096)
-            val record = AudioRecord(
-                MediaRecorder.AudioSource.MIC,
-                44100,
-                AudioFormat.CHANNEL_IN_MONO,
-                AudioFormat.ENCODING_PCM_16BIT,
-                minBuf
-            )
-            if (record.state != AudioRecord.STATE_INITIALIZED) {
-                record.release()
-                return
-            }
-            record.startRecording()
-            micRecord = record
-            val session = record.audioSessionId
-            val buf = ByteArray(minBuf)
-            // Drain the mic so the recorder keeps running while the boost is enabled.
-            Thread {
-                try {
-                    while (micBoostEnabled && record.recordingState == AudioRecord.RECORDSTATE_RECORDING) {
-                        record.read(buf, 0, buf.size)
-                    }
-                } catch (_: Exception) {}
-            }.start()
-            if (session > 0) {
-                micEnhancer = LoudnessEnhancer(session).apply {
-                    setTargetGain(600) // +6 dB in mB
-                    setEnabled(true)
-                }
-            }
-        } catch (e: Exception) {
-            Log.w("LeapWoofer/MicBoost", "could not start microphone boost", e)
-            releaseMicBoost()
-        }
-    }
-
-    private fun releaseMicBoost() {
-        try { micEnhancer?.enabled = false } catch (_: Exception) {}
-        try { micEnhancer?.release() } catch (_: Exception) {}
-        micEnhancer = null
-        try { micRecord?.stop() } catch (_: Exception) {}
-        try { micRecord?.release() } catch (_: Exception) {}
-        micRecord = null
     }
 
     private fun releaseEffects() {
@@ -839,7 +771,6 @@ class AudioController(private val context: Context) {
             audioManager.unregisterAudioDeviceCallback(deviceCallback)
         } catch (_: Exception) {}
         hardware.stopVolumeMonitoring()
-        releaseMicBoost()
         releaseEffects()
     }
 }
